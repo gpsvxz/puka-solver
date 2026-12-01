@@ -1,11 +1,23 @@
-<div align="center">
+# Puka Solver
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A static, browser-based Animal Shogi puzzle board and exact move solver that runs 100% client-side in your browser (no backend or API keys required).
 
-  <h1>Built with AI Studio</h2>
+## Host on GitHub Pages (Web Access from GitHub)
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. Push this project to a GitHub repository on the `main` branch.
+2. Open your repository on GitHub and go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. GitHub will automatically run the included workflow (`.github/workflows/deploy.yml`) and publish the live web app at `https://<your-username>.github.io/<your-repo-name>/`.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Local Development
 
-</div>
+```bash
+npm install
+npm run dev
+```
+
+Build the static production bundle into `dist/`:
+
+```bash
+npm run build
+```

@@ -1,0 +1,6 @@
+{
+  "name": "Dōbutsu Shōgi Solver",
+  "description": "Interactive Animal Shogi puzzle board and exact move solver where you control both sides and get the next best move.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
