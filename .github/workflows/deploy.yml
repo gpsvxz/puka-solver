@@ -24,9 +24,25 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
+
+      - name: Locate package.json
+        id: project
+        run: |
+          if [ -f package.json ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          else
+            FOUND=$(find . -maxdepth 3 -name package.json -not -path '*/node_modules/*' | head -n 1)
+            if [ -n "$FOUND" ]; then
+              echo "dir=$(dirname "$FOUND")" >> "$GITHUB_OUTPUT"
+            else
+              echo "Error: package.json was not found in this repository." >&2
+              exit 1
+            fi
+          fi
 
       - name: Install dependencies
+        working-directory: ${{ steps.project.outputs.dir }}
         run: |
           if [ -f package-lock.json ]; then
             npm ci
@@ -35,12 +51,13 @@ jobs:
           fi
 
       - name: Build static site
+        working-directory: ${{ steps.project.outputs.dir }}
         run: npm run build
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'
+          path: '${{ steps.project.outputs.dir }}/dist'
 
   deploy:
     environment:
